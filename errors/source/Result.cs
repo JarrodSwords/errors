@@ -12,7 +12,6 @@ public class Result
     public bool IsSuccess => Error is null;
 
     public Result Catch(Func<Error, Result> next) => IsFailure ? next(Error!) : this;
-    public Result<T> Catch<T>(Func<Error, Result<T>> next) => IsFailure ? next(Error!) : Error!;
 
     public Result Then(Action next)
     {
