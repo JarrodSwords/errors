@@ -5,11 +5,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Version>0.8.0</Version>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Jgs.ValueObjects" Version="0.2.0" />
+    <PackageReference Include="Jgs.ValueObjects" Version="0.3.0" />
   </ItemGroup>
 
 </Project>
