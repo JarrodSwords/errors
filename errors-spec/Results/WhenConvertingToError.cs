@@ -15,17 +15,11 @@ public class WhenConvertingToError
     #region Requirements
 
     [Fact]
-    public void GivenASuccess_ThenReturnNull()
-    {
-        ((Error) Success()).Should().BeNull();
-    }
+    public void GivenASuccess_ThenReturnNull() => ((Error) Success()).Should().BeNull();
 
     [Theory]
     [MemberData(nameof(GetResults))]
-    public void ThenReturnError(Result result)
-    {
-        ((Error) result).Should().Be(result.Error);
-    }
+    public void ThenReturnError(Result result) => ((Error) result).Should().Be(result.Error);
 
     #endregion
 }
