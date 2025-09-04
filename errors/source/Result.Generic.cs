@@ -15,10 +15,8 @@ public class Result<T> : Result
 
     public Result<T> Then(Action<T> next)
     {
-        if (IsFailure)
-            return Error!;
-
-        next(Value!);
+        if (IsSuccess)
+            next(Value!);
 
         return this;
     }
