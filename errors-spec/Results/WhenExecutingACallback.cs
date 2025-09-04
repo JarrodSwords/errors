@@ -2,40 +2,26 @@
 
 public abstract class WhenExecutingACallback
 {
+    protected Result CallbackResult;
     protected bool CallbackWasExecuted;
-    protected Result Result;
+    protected Result CurrentResult;
+    protected Result OriginalResult;
 
     protected WhenExecutingACallback()
     {
-        Result = CreateResult();
-        Result.Then(Callback);
+        OriginalResult = CreateResult();
+        CurrentResult = OriginalResult.Then(Callback);
     }
 
     protected Result Callback()
     {
         CallbackWasExecuted = true;
-        return Success();
+        return CallbackResult = Success();
     }
 
     protected abstract Result CreateResult();
 
     public class GivenAFailure : WhenExecutingACallback
-    {
-        #region Implementation
-
-        protected override Result CreateResult() => Success();
-
-        #endregion
-
-        #region Requirements
-
-        [Fact]
-        public void ThenCallbackIsNotExecuted() => CallbackWasExecuted.Should().BeTrue();
-
-        #endregion
-    }
-
-    public class GivenASuccess : WhenExecutingACallback
     {
         #region Implementation
 
@@ -46,7 +32,29 @@ public abstract class WhenExecutingACallback
         #region Requirements
 
         [Fact]
-        public void ThenCallbackIsExecuted() => CallbackWasExecuted.Should().BeFalse();
+        public void ThenCallbackIsNotExecuted() => CallbackWasExecuted.Should().BeFalse();
+
+        [Fact]
+        public void ThenResultIsPassedThrough() => CurrentResult.Should().BeSameAs(OriginalResult);
+
+        #endregion
+    }
+
+    public class GivenASuccess : WhenExecutingACallback
+    {
+        #region Implementation
+
+        protected override Result CreateResult() => Success();
+
+        #endregion
+
+        #region Requirements
+
+        [Fact]
+        public void ThenCallbackIsExecuted() => CallbackWasExecuted.Should().BeTrue();
+
+        [Fact]
+        public void ThenResultIsCallbackResult() => CurrentResult.Should().BeSameAs(CallbackResult);
 
         #endregion
     }
