@@ -12,6 +12,8 @@ public class Result
     public bool IsSuccess => Error is null;
 
     public Result Catch(Func<Error, Result> next) => IsFailure ? next(Error!) : this;
+    public Result Then(Func<Result> next) => IsSuccess ? next() : this;
+    public Result<T> Then<T>(Func<Result<T>> next) => IsSuccess ? next() : Error!;
 
     public Result Then(Action next)
     {
@@ -20,9 +22,6 @@ public class Result
 
         return this;
     }
-
-    public Result Then(Func<Result> next) => IsSuccess ? next() : this;
-    public Result<T> Then<T>(Func<Result<T>> next) => IsSuccess ? next() : Error!;
 
     public static Result Failure(Error error) => new(error);
     public static Result<T> Failure<T>(Error error) => new(error);
