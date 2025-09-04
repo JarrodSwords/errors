@@ -1,13 +1,13 @@
 ﻿namespace Jgs.Errors.Spec.Results;
 
-public abstract class WhenExecutingACallback
+public abstract class WhenBindingAFunc
 {
     protected bool CallbackIsExecuted;
     protected Result CallbackResult;
     protected Result OriginalResult;
     protected Result Result;
 
-    protected WhenExecutingACallback()
+    protected WhenBindingAFunc()
     {
         OriginalResult = CreateOriginalResult();
         Result = OriginalResult.Then(Callback);
@@ -21,7 +21,7 @@ public abstract class WhenExecutingACallback
         return CallbackResult = Success();
     }
 
-    public class GivenAFailure : WhenExecutingACallback
+    public class GivenAFailure : WhenBindingAFunc
     {
         #region Implementation
 
@@ -40,7 +40,7 @@ public abstract class WhenExecutingACallback
         #endregion
     }
 
-    public class GivenASuccess : WhenExecutingACallback
+    public class GivenASuccess : WhenBindingAFunc
     {
         #region Implementation
 
