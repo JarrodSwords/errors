@@ -27,4 +27,8 @@
     <ProjectReference Include="..\errors\Jgs.Errors.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="refactored\Results\Generic\" />
+  </ItemGroup>
+
 </Project>
