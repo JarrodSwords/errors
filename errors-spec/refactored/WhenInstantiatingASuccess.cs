@@ -4,20 +4,20 @@ public class WhenInstantiatingASuccess
 {
     #region Setup
 
-    private readonly Result _result = Success();
+    private readonly Result _success = Success();
 
     #endregion
 
     #region Requirements
 
     [Fact]
-    public void ThenErrorIsNull() => _result.Error.Should().BeNull();
+    public void ThenErrorIsNull() => _success.Error.Should().BeNull();
 
     [Fact]
-    public void ThenResultIsASuccess() => _result.IsSuccess.Should().BeTrue();
+    public void ThenResultIsASuccess() => _success.IsSuccess.Should().BeTrue();
 
     [Fact]
-    public void ThenResultIsNotAFailure() => _result.IsFailure.Should().BeFalse();
+    public void ThenResultIsNotAFailure() => _success.IsFailure.Should().BeFalse();
 
     #endregion
 }
