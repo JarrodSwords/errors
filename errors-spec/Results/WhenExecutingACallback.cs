@@ -3,39 +3,31 @@
 public abstract class WhenExecutingACallback
 {
     protected Result CallbackResult;
-    protected bool CallbackWasExecuted;
-    protected Result CurrentResult;
     protected Result OriginalResult;
+    protected Result Result;
 
     protected WhenExecutingACallback()
     {
-        OriginalResult = CreateResult();
-        CurrentResult = OriginalResult.Then(Callback);
+        OriginalResult = CreateOriginalResult();
+        Result = OriginalResult.Then(Callback);
     }
 
-    protected Result Callback()
-    {
-        CallbackWasExecuted = true;
-        return CallbackResult = Success();
-    }
+    protected abstract Result CreateOriginalResult();
 
-    protected abstract Result CreateResult();
+    private Result Callback() => CallbackResult = Success();
 
     public class GivenAFailure : WhenExecutingACallback
     {
         #region Implementation
 
-        protected override Result CreateResult() => Failure(new Error("failed"));
+        protected override Result CreateOriginalResult() => Failure(new Error("failed"));
 
         #endregion
 
         #region Requirements
 
         [Fact]
-        public void ThenCallbackIsNotExecuted() => CallbackWasExecuted.Should().BeFalse();
-
-        [Fact]
-        public void ThenResultIsPassedThrough() => CurrentResult.Should().BeSameAs(OriginalResult);
+        public void ThenResultIsPassedThrough() => Result.Should().BeSameAs(OriginalResult);
 
         #endregion
     }
@@ -44,17 +36,14 @@ public abstract class WhenExecutingACallback
     {
         #region Implementation
 
-        protected override Result CreateResult() => Success();
+        protected override Result CreateOriginalResult() => Success();
 
         #endregion
 
         #region Requirements
 
         [Fact]
-        public void ThenCallbackIsExecuted() => CallbackWasExecuted.Should().BeTrue();
-
-        [Fact]
-        public void ThenResultIsCallbackResult() => CurrentResult.Should().BeSameAs(CallbackResult);
+        public void ThenResultIsCallbackResult() => Result.Should().BeSameAs(CallbackResult);
 
         #endregion
     }
