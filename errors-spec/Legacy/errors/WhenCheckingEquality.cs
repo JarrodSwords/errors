@@ -1,4 +1,4 @@
-﻿namespace Jgs.Errors.Spec.Errors;
+﻿namespace Jgs.Errors.Spec.Legacy.errors;
 
 public class WhenCheckingEquality
 {
