@@ -15,7 +15,7 @@ public class WhenInstantiatingAFailure
 
     #region Implementation
 
-    public virtual Result CreateFailure() => Failure(new Error("foo.failed"));
+    protected virtual Result CreateFailure() => Failure(new Error("foo.failed"));
 
     #endregion
 
@@ -34,6 +34,6 @@ public class WhenInstantiatingAFailure
 
     public class FromImplicitConversion : WhenInstantiatingAFailure
     {
-        public override Result CreateFailure() => new Error("foo.failed");
+        protected override Result CreateFailure() => new Error("foo.failed");
     }
 }
