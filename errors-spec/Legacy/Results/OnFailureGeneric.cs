@@ -1,4 +1,4 @@
-﻿namespace Jgs.Errors.Spec.Results;
+﻿namespace Jgs.Errors.Spec.Legacy.Results;
 
 public class OnFailureGeneric
 {

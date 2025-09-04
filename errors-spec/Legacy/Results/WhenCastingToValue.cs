@@ -1,4 +1,4 @@
-﻿namespace Jgs.Errors.Spec.Results;
+﻿namespace Jgs.Errors.Spec.Legacy.Results;
 
 public class WhenCastingToValue
 {
@@ -7,7 +7,7 @@ public class WhenCastingToValue
     [Fact]
     public void ThenReturnValue()
     {
-        var result = Result.Success(5);
+        var result = Success(5);
 
         ((int) result).Should().Be(5);
     }

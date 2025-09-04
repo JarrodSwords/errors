@@ -1,6 +1,6 @@
-﻿namespace Jgs.Errors.Spec.Results;
+﻿namespace Jgs.Errors.Spec.Legacy.Results;
 
-public class OnSuccessGeneric
+public class OnSuccess
 {
     #region Implementation
 
@@ -18,7 +18,7 @@ public class OnSuccessGeneric
     [MemberData(nameof(GetResults))]
     public void AfterFailure_ThenBypassNextOperation(Result nextResult)
     {
-        Result<int> originalResult = new Error("foo");
+        Result originalResult = new Error("foo");
 
         var result = originalResult.Then(() => nextResult);
 
@@ -29,9 +29,27 @@ public class OnSuccessGeneric
     [MemberData(nameof(GetResults))]
     public void AfterSuccess_ThenExecuteNextOperation(Result nextResult)
     {
-        var result = Success(5).Then(() => nextResult);
+        var result = Success().Then(() => nextResult);
 
         result.Should().Be(nextResult);
+    }
+
+    [Fact]
+    public void GivenAction_AfterSuccess_ThenExecuteActionAsMiddleware()
+    {
+        var nextOperationWasCalled = false;
+
+        void Action1(int x)
+        {
+            nextOperationWasCalled = true;
+        }
+
+        var previousResult = Success(10);
+        var result = previousResult.Then(Action1);
+
+        using var scope = new AssertionScope();
+        result.Should().Be(previousResult);
+        nextOperationWasCalled.Should().BeTrue();
     }
 
     #endregion
