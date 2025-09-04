@@ -2,6 +2,7 @@
 
 public abstract class WhenExecutingACallback
 {
+    protected bool CallbackIsExecuted;
     protected Result CallbackResult;
     protected Result OriginalResult;
     protected Result Result;
@@ -14,7 +15,11 @@ public abstract class WhenExecutingACallback
 
     protected abstract Result CreateOriginalResult();
 
-    private Result Callback() => CallbackResult = Success();
+    private Result Callback()
+    {
+        CallbackIsExecuted = true;
+        return CallbackResult = Success();
+    }
 
     public class GivenAFailure : WhenExecutingACallback
     {
@@ -25,6 +30,9 @@ public abstract class WhenExecutingACallback
         #endregion
 
         #region Requirements
+
+        [Fact]
+        public void ThenCallbackIsNotExecuted() => CallbackIsExecuted.Should().BeFalse();
 
         [Fact]
         public void ThenResultIsPassedThrough() => Result.Should().BeSameAs(OriginalResult);
@@ -41,6 +49,9 @@ public abstract class WhenExecutingACallback
         #endregion
 
         #region Requirements
+
+        [Fact]
+        public void ThenCallbackIsExecuted() => CallbackIsExecuted.Should().BeTrue();
 
         [Fact]
         public void ThenResultIsCallbackResult() => Result.Should().BeSameAs(CallbackResult);
