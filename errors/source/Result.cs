@@ -27,6 +27,7 @@ public class Result
 
     public static Result Failure(Error error) => new(error);
     public static Result<T> Failure<T>(Error error) => new(error);
+
     public static Result Success() => new();
     public static Result<T> Success<T>(T value) => new(value);
 
