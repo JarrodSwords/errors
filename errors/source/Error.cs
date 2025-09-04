@@ -2,9 +2,7 @@
 
 public class Error : ValueObject
 {
-    #region Creation
-
-    public Error(string code, string? description = default)
+    public Error(string code, string? description = null)
     {
         Code = code;
         Description = description;
@@ -16,14 +14,8 @@ public class Error : ValueObject
         description = Description;
     }
 
-    #endregion
-
-    #region Implementation
-
     public string Code { get; }
     public string? Description { get; }
-
-    #endregion
 
     #region Equality
 
